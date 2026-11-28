@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import './App.css';
+import AgentChat from './AgentChat';
 
 type Role = 'admin' | 'member' | 'viewer';
 
@@ -389,7 +390,10 @@ function Dashboard({
         </header>
 
         {page === 'personal' ? (
-          <Tasks key="personal" request={request} />
+          <>
+           <Tasks key="personal" request={request} />
+           <AgentChat token={token} />
+          </>
         ) : (
           <>
             {error && <p className="notice error" role="alert">{error}</p>}
